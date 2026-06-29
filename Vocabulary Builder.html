@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Builder</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vocab">
+<meta name="theme-color" content="#3E5A38">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFc0lEQVR4nO3dvYsVVxjH8ecu/lFWgSRWLkkqISSgrSTBKgFJE9IEQauQiJWSQESwSmRT5QWs/FcsViQsabWQWebenZczM2fmOc/vfD+dzb1nZr4+npm7691ZIa7e/OCN9xow358P/tl5r8HMzG0RBKzNK/BN35SI67Rl3Ku/ERGjbe24V3txQsaQtcLO/qKEjClyh32U88WIGVPlbibL3w5CRg45pvXiCU3MyCVHS4uCJmbktrSpWSOekLGFOVuQyROamLGVOa1NCpqYsbWpzSUHTczwMqW9rM+hAW9JQTOd4S21wdGgiRmlSGlxMGhiRmnGmmQPDSm9QTOdUaqhNjuDJmaUrq9RthyQciFopjOi6GqVCQ0pe0EznRHNYbNMaEghaEg5D5rtBqJqt8uEhhSChpQjM7YbiK9pmAkNKQQNKQQNKTv2z1DChIYUgoYUgoYUgoYUgoYUgoYUgoaUS94LGPL7TyfeS5DxyVfH3kvYRJEfrBDyetTDLipoQt6OatjF7KGJeVuq57uIoFVPbukUz7t70IonNRK18+8eNJCTa9Bq0yEqpevAhIYUt6CVpoIClevBhIYUgoYUgsa5R3ceei9hMYLGnuhREzSkEDQuiDylCRpSCBqdok5pgoYUgoaUon+nMNWN7z/3XoKbX777bbXXvnf7rn1955vVXn8Nbr+CleNnB2oO+VCOsF+dvdz78+nrUzOzUFGz5YCUsEEznfeteT7u3b672mvnFjZooAtBI0mUKR026DXv7iPifLwTNmigS+jn0M1UqvkGkcm8L3TQDS4qGmw5IIWgIYWgIYWgIYWgIYWgIYWgIYWgISX8Bysntz72XkI2xz/+4b2E8EJPaKWYzfSOx0PYoFUvvupxbSVs0EAXgoaUsEGr3kCpHtdWwgZtpnfx1Y7HQ/jHdkSAttATGjhE0JBC0JBy6ey//73XgCAitMKEhhSChhSChhSChpTwH6yc/PXMewmbOb7ykfcSihd6QtcUs1l9xztH2KBrvbi1HneqsEEDXQgaUsIGXesNUq3HnSps0Gb1XdzajneO8I/tuMhoCz2hgUMEDSkEDSkEDSkEDSkEDSkEDSkEDSnhP1hpdH2bLF/IWR+JCd331cg1f2VyrcIHPRYtUdcldNCpsRJ1PcIGPTVSoq5D2KCBLgQNKQQNKQQNKWGDnvqhCR+y1CFs0GbpkRJzPUIHbTYeKzHXJXzQZv3REnN9ZH44iXhh5jihP7z+vtdbo8Ors5feS8hCYssBNFyDZkqXQWU6mzGhIcY9aKa0r77pfPr6dOOV5OEetBlRe1HaajSKCNqMqLc2FHPU6WxW2HPoJuq/f/3XeSW6FKdy2+69zy6/8V5EH8LOJzXkvul889svcy5nNUVN6EPtbcjT+08cV1KHyFuNRjF76DHXvvjUewnShmKOMp3NCp/Qh5qomdb5KEzltqL30GMIe77UkCNNZ7PgQbc9+OFn7yXIiRazWaA99JiIJ79kUc+nzIRuY1rPFzXkhmTQDcJOFz3khnTQqI/MHhowI2iIOXr++MXOexFADs8fv9gxoSGFoCGFoCHlyOzd3sN7IcASTcNMaEghaEg5D5ptB6Jqt8uEhhSChpS9oNl2IJrDZpnQkHIhaKY0ouhqlQkNKZ1BM6VRur5Geyc0UaNUQ22y5YCUwaCZ0ijNWJOjE5qoUYqUFpO2HEQNb6kNsoeGlOSgmdLwMqW9SROaqLG1qc1N3nIQNbYyp7VFcfLfiGENS4bmoptCpjVyW9rU4qccRI1ccrSUNUa2IJgj51DM+hyaaY2pcjezWoBMawxZa/itPlEJG21r/yu+6RaBuOu05VbUbc9L3Nq87qeKuYkj8NhKeSDwFsK0ogoG4mJQAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFc0lEQVR4nO3dvYsVVxjH8ecu/lFWgSRWLkkqISSgrSTBKgFJE9IEQauQiJWSQESwSmRT5QWs/FcsViQsabWQWebenZczM2fmOc/vfD+dzb1nZr4+npm7691ZIa7e/OCN9xow358P/tl5r8HMzG0RBKzNK/BN35SI67Rl3Ku/ERGjbe24V3txQsaQtcLO/qKEjClyh32U88WIGVPlbibL3w5CRg45pvXiCU3MyCVHS4uCJmbktrSpWSOekLGFOVuQyROamLGVOa1NCpqYsbWpzSUHTczwMqW9rM+hAW9JQTOd4S21wdGgiRmlSGlxMGhiRmnGmmQPDSm9QTOdUaqhNjuDJmaUrq9RthyQciFopjOi6GqVCQ0pe0EznRHNYbNMaEghaEg5D5rtBqJqt8uEhhSChpQjM7YbiK9pmAkNKQQNKQQNKTv2z1DChIYUgoYUgoYUgoYUgoYUgoYUgoaUS94LGPL7TyfeS5DxyVfH3kvYRJEfrBDyetTDLipoQt6OatjF7KGJeVuq57uIoFVPbukUz7t70IonNRK18+8eNJCTa9Bq0yEqpevAhIYUt6CVpoIClevBhIYUgoYUgsa5R3ceei9hMYLGnuhREzSkEDQuiDylCRpSCBqdok5pgoYUgoaUon+nMNWN7z/3XoKbX777bbXXvnf7rn1955vVXn8Nbr+CleNnB2oO+VCOsF+dvdz78+nrUzOzUFGz5YCUsEEznfeteT7u3b672mvnFjZooAtBI0mUKR026DXv7iPifLwTNmigS+jn0M1UqvkGkcm8L3TQDS4qGmw5IIWgIYWgIYWgIYWgIYWgIYWgIYWgISX8Bysntz72XkI2xz/+4b2E8EJPaKWYzfSOx0PYoFUvvupxbSVs0EAXgoaUsEGr3kCpHtdWwgZtpnfx1Y7HQ/jHdkSAttATGjhE0JBC0JBy6ey//73XgCAitMKEhhSChhSChhSChpTwH6yc/PXMewmbOb7ykfcSihd6QtcUs1l9xztH2KBrvbi1HneqsEEDXQgaUsIGXesNUq3HnSps0Gb1XdzajneO8I/tuMhoCz2hgUMEDSkEDSkEDSkEDSkEDSkEDSkEDSnhP1hpdH2bLF/IWR+JCd331cg1f2VyrcIHPRYtUdcldNCpsRJ1PcIGPTVSoq5D2KCBLgQNKQQNKQQNKWGDnvqhCR+y1CFs0GbpkRJzPUIHbTYeKzHXJXzQZv3REnN9ZH44iXhh5jihP7z+vtdbo8Ors5feS8hCYssBNFyDZkqXQWU6mzGhIcY9aKa0r77pfPr6dOOV5OEetBlRe1HaajSKCNqMqLc2FHPU6WxW2HPoJuq/f/3XeSW6FKdy2+69zy6/8V5EH8LOJzXkvul889svcy5nNUVN6EPtbcjT+08cV1KHyFuNRjF76DHXvvjUewnShmKOMp3NCp/Qh5qomdb5KEzltqL30GMIe77UkCNNZ7PgQbc9+OFn7yXIiRazWaA99JiIJ79kUc+nzIRuY1rPFzXkhmTQDcJOFz3khnTQqI/MHhowI2iIOXr++MXOexFADs8fv9gxoSGFoCGFoCHlyOzd3sN7IcASTcNMaEghaEg5D5ptB6Jqt8uEhhSChpS9oNl2IJrDZpnQkHIhaKY0ouhqlQkNKZ1BM6VRur5Geyc0UaNUQ22y5YCUwaCZ0ijNWJOjE5qoUYqUFpO2HEQNb6kNsoeGlOSgmdLwMqW9SROaqLG1qc1N3nIQNbYyp7VFcfLfiGENS4bmoptCpjVyW9rU4qccRI1ccrSUNUa2IJgj51DM+hyaaY2pcjezWoBMawxZa/itPlEJG21r/yu+6RaBuOu05VbUbc9L3Nq87qeKuYkj8NhKeSDwFsK0ogoG4mJQAAAAAElFTkSuQmCC">
+<style>
+  :root{
+    --paper:#EEF1EA;
+    --surface:#FBFCF9;
+    --surface-2:#F4F6F0;
+    --ink:#1E2A22;
+    --muted:#69786D;
+    --line:#D9E0D4;
+    --matcha:#5A7D52;
+    --matcha-deep:#3E5A38;
+    --matcha-soft:#E4EDDD;
+    --clay:#B06A45;
+    --clay-soft:#F3E4DA;
+    --danger:#B23A3A;
+    --shadow:0 1px 2px rgba(30,42,34,.06),0 8px 24px rgba(30,42,34,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    font-size:15px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .thai{font-family:"Thonburi","Sukhumvit Set","Noto Sans Thai",-apple-system,sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 80px;}
+
+  /* Header */
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px;}
+  .brand h1{font-size:26px;font-weight:700;letter-spacing:-.4px;margin:0;}
+  .brand .sub{color:var(--muted);font-size:13.5px;margin-top:3px;}
+  .brand .sub b{color:var(--matcha-deep);font-weight:600;}
+  .save-state{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--matcha);box-shadow:0 0 0 4px var(--matcha-soft);}
+
+  /* Tabs */
+  .tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--line);}
+  .tab{appearance:none;border:0;background:none;padding:10px 16px;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:8px 8px 0 0;}
+  .tab:hover{color:var(--ink);background:var(--surface-2);}
+  .tab.active{color:var(--matcha-deep);border-bottom-color:var(--matcha);}
+
+  /* Toolbar */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
+  .search{flex:1;min-width:200px;position:relative;}
+  .search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:var(--ink);}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5;}
+  .search input:focus{outline:none;border-color:var(--matcha);box-shadow:0 0 0 3px var(--matcha-soft);}
+
+  button.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+  button.btn:hover{background:var(--surface-2);}
+  button.btn.primary{background:var(--matcha);border-color:var(--matcha);color:#fff;}
+  button.btn.primary:hover{background:var(--matcha-deep);}
+  button.btn:focus-visible{outline:2px solid var(--matcha-deep);outline-offset:2px;}
+
+  /* Table */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .table-scroll{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:880px;}
+  thead th{background:var(--matcha-deep);color:#EaF2E5;text-align:left;font-weight:600;font-size:12px;letter-spacing:.3px;text-transform:uppercase;padding:11px 12px;position:sticky;top:0;}
+  tbody td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top;}
+  tbody tr:nth-child(even){background:var(--surface-2);}
+  tbody tr:hover{background:var(--matcha-soft);}
+  td.num{color:var(--muted);font-variant-numeric:tabular-nums;width:34px;}
+  td.word{font-weight:700;color:var(--matcha-deep);white-space:nowrap;}
+  td.date{color:var(--muted);white-space:nowrap;font-size:12.5px;}
+  .pos-pill{display:inline-block;font-size:11px;font-weight:600;color:var(--clay);background:var(--clay-soft);padding:2px 8px;border-radius:20px;}
+  .row-actions{display:flex;gap:6px;white-space:nowrap;}
+  .icon-btn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;width:30px;height:30px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);}
+  .icon-btn:hover{background:var(--surface-2);color:var(--ink);}
+  .icon-btn.del:hover{color:var(--danger);border-color:var(--danger);}
+  .empty{padding:48px 20px;text-align:center;color:var(--muted);}
+  .empty b{color:var(--ink);display:block;font-size:16px;margin-bottom:4px;}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(30,42,34,.42);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow-y:auto;}
+  .overlay.show{display:flex;}
+  .modal{background:var(--surface);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);width:100%;max-width:560px;padding:24px;}
+  .modal h2{margin:0 0 18px;font-size:19px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px;}
+  .field input,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;color:var(--ink);background:var(--surface);}
+  .field textarea{resize:vertical;min-height:54px;}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--matcha);box-shadow:0 0 0 3px var(--matcha-soft);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .modal-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px;}
+
+  /* Review / flashcards */
+  .review-wrap{max-width:560px;margin:0 auto;text-align:center;}
+  .review-meta{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:13px;margin-bottom:16px;}
+  .review-meta b{color:var(--ink);}
+  .flashcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 28px;cursor:pointer;user-select:none;position:relative;}
+  .flashcard .hint{position:absolute;top:14px;right:16px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .flashcard .fc-word{font-size:32px;font-weight:700;color:var(--matcha-deep);letter-spacing:-.5px;}
+  .flashcard .fc-pos{margin-top:10px;}
+  .fc-back{display:none;width:100%;}
+  .fc-back.show{display:block;}
+  .fc-line{padding:8px 0;border-top:1px dashed var(--line);text-align:left;font-size:15px;}
+  .fc-line:first-child{border-top:0;}
+  .fc-line .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);display:block;margin-bottom:2px;}
+  .review-btns{display:flex;gap:12px;margin-top:18px;}
+  .review-btns button{flex:1;padding:13px;border-radius:12px;font-size:15px;font-weight:600;border:1px solid var(--line);cursor:pointer;}
+  .btn-again{background:var(--clay-soft);border-color:#E3C6B4;color:var(--clay);}
+  .btn-again:hover{background:#EFD8C9;}
+  .btn-known{background:var(--matcha);border-color:var(--matcha);color:#fff;}
+  .btn-known:hover{background:var(--matcha-deep);}
+  .box-track{display:flex;gap:6px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+  .box-pill{font-size:11px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:3px 9px;border-radius:20px;}
+  .box-pill b{color:var(--matcha-deep);}
+  .done-card{padding:48px 24px;text-align:center;}
+  .done-card .big{font-size:40px;margin-bottom:8px;}
+
+  /* How to use */
+  .help{max-width:720px;}
+  .help .card{padding:24px 26px;}
+  .help h3{margin:0 0 4px;font-size:16px;color:var(--matcha-deep);}
+  .help p{margin:0 0 16px;color:var(--ink);}
+  .help ol{margin:0 0 10px;padding-left:20px;}
+  .help li{margin-bottom:7px;}
+  .note{background:var(--matcha-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--matcha-deep);}
+
+  .footnote{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;}
+  @media (max-width:560px){
+    .grid2{grid-template-columns:1fr;}
+    .brand h1{font-size:22px;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .flashcard{transition:transform .12s ease;}
+    .flashcard:active{transform:scale(.99);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Vocabulary Builder</h1>
+      <div class="sub">OET study log · <b>EN ⇄ ไทย</b> · saves to this Mac automatically</div>
+    </div>
+    <div class="save-state"><span class="dot"></span><span id="saveText">All changes saved</span></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="log">Vocabulary Log</button>
+    <button class="tab" data-view="review">Review</button>
+    <button class="tab" data-view="help">How to use</button>
+  </nav>
+
+  <!-- LOG VIEW -->
+  <section id="view-log">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+        <input id="searchBox" type="text" placeholder="Search word, meaning, ไทย…">
+      </div>
+      <button class="btn primary" id="addBtn">＋ Add word</button>
+      <button class="btn" id="exportCsvBtn">Export CSV</button>
+      <button class="btn" id="exportJsonBtn">Backup</button>
+      <button class="btn" id="importBtn">Restore</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </div>
+
+    <div class="card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Date</th><th>Word</th><th>POS</th>
+              <th>Meaning (English)</th><th>ความหมาย (ไทย)</th>
+              <th>Example</th><th>Collocation</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyState" style="display:none">
+        <b>No words yet</b>
+        Tap “Add word” to start your list.
+      </div>
+    </div>
+    <div class="footnote">Showing <span id="count">0</span> words · everything is saved on this computer, no account needed.</div>
+  </section>
+
+  <!-- REVIEW VIEW -->
+  <section id="view-review" style="display:none">
+    <div class="review-wrap">
+      <div class="review-meta">
+        <span>Card <b id="rPos">0</b> / <b id="rTotal">0</b></span>
+        <span><b id="rKnown">0</b> known</span>
+        <span><b id="rAgain">0</b> to review</span>
+      </div>
+      <div id="reviewArea"></div>
+    </div>
+  </section>
+
+  <!-- HELP VIEW -->
+  <section id="view-help" style="display:none">
+    <div class="help">
+      <div class="card">
+        <h3>Why this isn’t Excel</h3>
+        <p>Excel now asks for a paid Microsoft 365 subscription to save. This page does the same job for free. Open it in Safari or Chrome and it works — no sign-in, no software.</p>
+
+        <h3>Adding &amp; editing</h3>
+        <ol>
+          <li><b>Add word</b> opens a form. Only the word is required; fill the rest as you study.</li>
+          <li>Tap the <b>pencil</b> on any row to edit, or the <b>trash</b> to delete.</li>
+          <li>Every change saves to this Mac the moment you make it.</li>
+        </ol>
+
+        <h3>Review (spaced repetition)</h3>
+        <p>The Review tab turns your list into flashcards. Tap a card to flip it. Choose <b>Know it</b> to move the word up a box, or <b>Review</b> to keep practising — your Leitner style, built in.</p>
+
+        <h3>Keeping your data safe</h3>
+        <ol>
+          <li><b>Backup</b> downloads a small file with everything in it. Do this now and then.</li>
+          <li><b>Restore</b> loads a backup file back in (e.g. on a new computer).</li>
+          <li><b>Export CSV</b> makes a file you can open free in Apple Numbers or Google Sheets if you ever want a spreadsheet again.</li>
+        </ol>
+        <div class="note">Tip: your words live in this browser. If you clear browser data or switch computers, use a <b>Backup</b> file to bring them back.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2 id="modalTitle">Add word</h2>
+    <input type="hidden" id="f-id">
+    <div class="field">
+      <label for="f-word">Word *</label>
+      <input id="f-word" type="text" placeholder="e.g. pharmacological">
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="f-pos">Part of speech</label>
+        <input id="f-pos" type="text" placeholder="noun, adjective…">
+      </div>
+      <div class="field">
+        <label for="f-date">Date added</label>
+        <input id="f-date" type="date">
+      </div>
+    </div>
+    <div class="field">
+      <label for="f-en">Meaning (English)</label>
+      <textarea id="f-en" placeholder="relating to drugs / medicines"></textarea>
+    </div>
+    <div class="field">
+      <label for="f-th">ความหมาย (ไทย)</label>
+      <textarea id="f-th" class="thai" placeholder="เกี่ยวกับการใช้ยา"></textarea>
+    </div>
+    <div class="field">
+      <label for="f-ex">Example sentence (in context)</label>
+      <textarea id="f-ex" placeholder="Reducing the risk of thrombosis by pharmacological means."></textarea>
+    </div>
+    <div class="field">
+      <label for="f-col">Collocation</label>
+      <input id="f-col" type="text" placeholder="by pharmacological means">
+    </div>
+    <div class="modal-actions">
+      <button class="btn del-area" id="deleteFromModal" style="border-color:var(--danger);color:var(--danger);display:none">Delete</button>
+      <div style="display:flex;gap:10px;margin-left:auto">
+        <button class="btn" id="cancelBtn">Cancel</button>
+        <button class="btn primary" id="saveBtn">Save word</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "vocab_builder_v1";
+
+const SEED = [
+  {word:"pharmacological",pos:"adjective",en:"relating to drugs / medicines",th:"เกี่ยวกับการใช้ยา",ex:"Reducing the risk of thrombosis by pharmacological means.",col:"by pharmacological means"},
+  {word:"congestion",pos:"noun",en:"",th:"แออัด / การคั่งค้าง",ex:"",col:""},
+  {word:"panacea",pos:"noun",en:"",th:"ยาครอบจักรวาล / ยาวิเศษที่แก้ได้ทุกอย่าง",ex:"this isn't to say that stories are a panacea",col:""},
+  {word:"anecdote",pos:"",en:"similar to narrative, storytelling",th:"",ex:"anecdote lies",col:""},
+  {word:"affliction",pos:"",en:"",th:"ความทุกข์ทรมาน / โรคภัยไข้เจ็บ / สิ่งที่ทำให้ทุกข์",ex:"",col:""},
+  {word:"inanimate",pos:"",en:"",th:"ไม่มีชีวิต",ex:"inanimate objects",col:""},
+  {word:"unfortunate",pos:"",en:"",th:"น่าเสียดาย / น่าเศร้า",ex:"I'd consider unfortunate",col:""},
+  {word:"amalgamate",pos:"verb",en:"combine, merge, consolidate, integrate",th:"รวมเข้าด้วยกัน / ผสานรวม",ex:"statisticians amalgamate many studies = meta-analysis",col:""},
+  {word:"the likelihood of",pos:"",en:"",th:"ความเป็นไปได้",ex:"",col:""},
+  {word:"squeeze… out of …",pos:"",en:"",th:"",ex:"",col:""},
+  {word:"marginalising",pos:"",en:"",th:"ลดทอนความสำคัญ / ผลักไปอยู่ชายขอบ",ex:"",col:""}
+];
+
+let data = [];
+let memoryOnly = false;
+
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+function load(){
+  let raw=null;
+  try{ raw = localStorage.getItem(STORE_KEY); }catch(e){ memoryOnly=true; }
+  if(raw){
+    try{ data = JSON.parse(raw); }catch(e){ data=[]; }
+  }
+  if(!raw){
+    data = SEED.map(s=>({id:uid(),dateAdded:"2026-06-29",box:1,...s}));
+    save();
+  }
+}
+function save(){
+  data.forEach(d=>{ if(d.box===undefined)d.box=1; });
+  try{
+    if(!memoryOnly) localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    flashSaved(memoryOnly ? "Saved for this session (backup to keep it)" : "All changes saved");
+  }catch(e){
+    memoryOnly=true;
+    flashSaved("Saved for this session (backup to keep it)");
+  }
+}
+let saveTimer;
+function flashSaved(msg){
+  const el=document.getElementById("saveText");
+  el.textContent="Saving…";
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{ el.textContent=msg; },220);
+}
+
+/* ---------- Table ---------- */
+function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function renderTable(){
+  const q=document.getElementById("searchBox").value.trim().toLowerCase();
+  const tbody=document.getElementById("tbody");
+  const rows = data.filter(d=>{
+    if(!q) return true;
+    return [d.word,d.pos,d.en,d.th,d.ex,d.col].join(" ").toLowerCase().includes(q);
+  });
+  tbody.innerHTML = rows.map((d,i)=>`
+    <tr>
+      <td class="num">${i+1}</td>
+      <td class="date">${esc(d.dateAdded)}</td>
+      <td class="word">${esc(d.word)}</td>
+      <td>${d.pos?`<span class="pos-pill">${esc(d.pos)}</span>`:""}</td>
+      <td>${esc(d.en)}</td>
+      <td class="thai">${esc(d.th)}</td>
+      <td>${esc(d.ex)}</td>
+      <td>${esc(d.col)}</td>
+      <td><div class="row-actions">
+        <button class="icon-btn" title="Edit" onclick="openEdit('${d.id}')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+        <button class="icon-btn del" title="Delete" onclick="delWord('${d.id}')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        </button>
+      </div></td>
+    </tr>`).join("");
+  document.getElementById("emptyState").style.display = rows.length? "none":"block";
+  document.querySelector(".card .table-scroll").style.display = rows.length? "block":"none";
+  document.getElementById("count").textContent = data.length;
+}
+
+/* ---------- Modal ---------- */
+const overlay=document.getElementById("overlay");
+function openAdd(){
+  document.getElementById("modalTitle").textContent="Add word";
+  document.getElementById("f-id").value="";
+  ["f-word","f-pos","f-en","f-th","f-ex","f-col"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("f-date").value=todayISO();
+  document.getElementById("deleteFromModal").style.display="none";
+  overlay.classList.add("show");
+  setTimeout(()=>document.getElementById("f-word").focus(),50);
+}
+function openEdit(id){
+  const d=data.find(x=>x.id===id); if(!d)return;
+  document.getElementById("modalTitle").textContent="Edit word";
+  document.getElementById("f-id").value=d.id;
+  document.getElementById("f-word").value=d.word||"";
+  document.getElementById("f-pos").value=d.pos||"";
+  document.getElementById("f-date").value=d.dateAdded||todayISO();
+  document.getElementById("f-en").value=d.en||"";
+  document.getElementById("f-th").value=d.th||"";
+  document.getElementById("f-ex").value=d.ex||"";
+  document.getElementById("f-col").value=d.col||"";
+  document.getElementById("deleteFromModal").style.display="inline-flex";
+  overlay.classList.add("show");
+}
+function closeModal(){ overlay.classList.remove("show"); }
+function saveModal(){
+  const word=document.getElementById("f-word").value.trim();
+  if(!word){ document.getElementById("f-word").focus(); return; }
+  const id=document.getElementById("f-id").value;
+  const obj={
+    word,
+    pos:document.getElementById("f-pos").value.trim(),
+    dateAdded:document.getElementById("f-date").value||todayISO(),
+    en:document.getElementById("f-en").value.trim(),
+    th:document.getElementById("f-th").value.trim(),
+    ex:document.getElementById("f-ex").value.trim(),
+    col:document.getElementById("f-col").value.trim()
+  };
+  if(id){
+    const d=data.find(x=>x.id===id);
+    Object.assign(d,obj);
+  }else{
+    data.push({id:uid(),box:1,...obj});
+  }
+  save(); renderTable(); closeModal();
+}
+function delWord(id){
+  const d=data.find(x=>x.id===id);
+  if(!confirm(`Delete “${d?d.word:""}”? This can’t be undone.`)) return;
+  data=data.filter(x=>x.id!==id);
+  save(); renderTable();
+}
+
+/* ---------- Export / Import ---------- */
+function download(filename, text, type){
+  const blob=new Blob([text],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download=filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvCell(s){ s=(s==null?"":String(s)); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function exportCSV(){
+  const head=["#","Date Added","Word","POS","Meaning (English)","ความหมาย (ไทย)","Example sentence","Collocation"];
+  const lines=[head.map(csvCell).join(",")];
+  data.forEach((d,i)=>lines.push([i+1,d.dateAdded,d.word,d.pos,d.en,d.th,d.ex,d.col].map(csvCell).join(",")));
+  download("Vocabulary_Builder.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+}
+function exportJSON(){
+  download("Vocabulary_Builder_backup.json", JSON.stringify(data,null,2), "application/json");
+}
+function importJSON(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const arr=JSON.parse(r.result);
+      if(!Array.isArray(arr)) throw 0;
+      data=arr.map(d=>({id:d.id||uid(),box:d.box||1,dateAdded:d.dateAdded||todayISO(),word:d.word||"",pos:d.pos||"",en:d.en||"",th:d.th||"",ex:d.ex||"",col:d.col||""}));
+      save(); renderTable();
+      alert("Restored "+data.length+" words.");
+    }catch(e){ alert("That file couldn’t be read. Use a backup file from this app."); }
+  };
+  r.readAsText(file);
+}
+
+/* ---------- Review ---------- */
+let reviewQueue=[], reviewIdx=0, reviewFlipped=false, knownCount=0, againCount=0;
+function startReview(){
+  reviewQueue=[...data].sort((a,b)=>(a.box||1)-(b.box||1));
+  reviewIdx=0; reviewFlipped=false; knownCount=0; againCount=0;
+  renderReview();
+}
+function renderReview(){
+  const area=document.getElementById("reviewArea");
+  document.getElementById("rTotal").textContent=reviewQueue.length;
+  document.getElementById("rKnown").textContent=knownCount;
+  document.getElementById("rAgain").textContent=againCount;
+  if(reviewQueue.length===0){
+    document.getElementById("rPos").textContent=0;
+    area.innerHTML=`<div class="card done-card"><div class="big">📭</div><b>No words to review yet.</b><p style="color:var(--muted)">Add words in the Vocabulary Log first.</p></div>`;
+    return;
+  }
+  if(reviewIdx>=reviewQueue.length){
+    document.getElementById("rPos").textContent=reviewQueue.length;
+    area.innerHTML=`<div class="card done-card"><div class="big">🍵</div><b>Session complete</b>
+      <p style="color:var(--muted)">${knownCount} known · ${againCount} to review</p>
+      <button class="btn primary" onclick="startReview()">Go again</button></div>`;
+    return;
+  }
+  const d=reviewQueue[reviewIdx];
+  document.getElementById("rPos").textContent=reviewIdx+1;
+  area.innerHTML=`
+    <div class="flashcard" id="flashcard">
+      <span class="hint">${reviewFlipped?"meaning":"tap to flip"}</span>
+      <div class="fc-word">${esc(d.word)}</div>
+      ${d.pos?`<div class="fc-pos"><span class="pos-pill">${esc(d.pos)}</span></div>`:""}
+      <div class="fc-back ${reviewFlipped?"show":""}" style="margin-top:18px">
+        ${d.en?`<div class="fc-line"><span class="lbl">English</span>${esc(d.en)}</div>`:""}
+        ${d.th?`<div class="fc-line thai"><span class="lbl" style="font-family:-apple-system">ไทย</span>${esc(d.th)}</div>`:""}
+        ${d.ex?`<div class="fc-line"><span class="lbl">Example</span>${esc(d.ex)}</div>`:""}
+        ${d.col?`<div class="fc-line"><span class="lbl">Collocation</span>${esc(d.col)}</div>`:""}
+        ${(!d.en&&!d.th&&!d.ex&&!d.col)?`<div class="fc-line" style="color:var(--muted)">No meaning saved yet — add one in the log.</div>`:""}
+      </div>
+    </div>
+    <div class="review-btns">
+      <button class="btn-again" onclick="grade(false)">Review again</button>
+      <button class="btn-known" onclick="grade(true)">Know it</button>
+    </div>
+    <div class="box-track">
+      ${[1,2,3,4,5].map(b=>`<span class="box-pill">Box ${b}: <b>${data.filter(x=>(x.box||1)===b).length}</b></span>`).join("")}
+    </div>`;
+  document.getElementById("flashcard").onclick=()=>{ reviewFlipped=!reviewFlipped; renderReview(); };
+}
+function grade(known){
+  const d=reviewQueue[reviewIdx];
+  const real=data.find(x=>x.id===d.id);
+  if(real){
+    if(known){ real.box=Math.min(5,(real.box||1)+1); knownCount++; }
+    else{ real.box=1; againCount++; }
+  }
+  save();
+  reviewIdx++; reviewFlipped=false;
+  renderReview();
+}
+
+/* ---------- Tabs ---------- */
+function showView(v){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===v));
+  document.getElementById("view-log").style.display = v==="log"?"block":"none";
+  document.getElementById("view-review").style.display = v==="review"?"block":"none";
+  document.getElementById("view-help").style.display = v==="help"?"block":"none";
+  if(v==="review") startReview();
+}
+
+/* ---------- Wire up ---------- */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>showView(t.dataset.view));
+document.getElementById("addBtn").onclick=openAdd;
+document.getElementById("saveBtn").onclick=saveModal;
+document.getElementById("cancelBtn").onclick=closeModal;
+document.getElementById("deleteFromModal").onclick=()=>{ const id=document.getElementById("f-id").value; closeModal(); if(id)delWord(id); };
+document.getElementById("searchBox").oninput=renderTable;
+document.getElementById("exportCsvBtn").onclick=exportCSV;
+document.getElementById("exportJsonBtn").onclick=exportJSON;
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=e=>{ if(e.target.files[0]) importJSON(e.target.files[0]); e.target.value=""; };
+overlay.onclick=e=>{ if(e.target===overlay) closeModal(); };
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeModal();
+  if(overlay.classList.contains("show") && (e.metaKey||e.ctrlKey) && e.key==="Enter") saveModal();
+});
+
+load();
+renderTable();
+if(memoryOnly) flashSaved("Saved for this session (backup to keep it)");
+</script>
+</body>
+</html>
